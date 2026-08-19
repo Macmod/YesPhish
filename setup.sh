@@ -595,7 +595,7 @@ case "$1" in
     echo -e "${YELLOW}[~] Starting reverse proxy${NC}"  
 
     # Start of rev proxy
-    sudo docker run -dit -p$proxyport:$proxyport -p65534:65534 --name rev-proxy rev-proxy /bin/bash &> /dev/null
+    sudo docker run -dit -p$proxyport:$proxyport -p65534:65534 --add-host "$Domain:127.0.0.1" --name rev-proxy rev-proxy /bin/bash &> /dev/null
     
     sleep 5
 
